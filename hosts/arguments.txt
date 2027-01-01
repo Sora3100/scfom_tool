@@ -1,0 +1,299 @@
+# Arguments that signatures.txt leaves open, for the function reference (tools/function_docs.py). Same form; the
+# games have no names for these: they are read from what the scripts pass. `-` or nothing: unknown.
+# game.name(...) replaces the signature for that game only. After the line "words": what the words mean.
+printf(format, ...)
+print_debug(format, ...)
+printf_(format, ...)
+sprintf(-, -, ...)
+sprintf_(-, -, ...)
+thread(-, ...)
+create_thread(-, ...)
+create_thread_(-, -, ...)
+exec_local(-, ...)
+exec_global(-, ...)
+exit(code)
+powf(base, exponent)
+fabs(value)
+sqrtf(value)
+acosf(value)
+clamp(value, -, -)
+music_stop(frames)
+music_play_delay(music_name, volume, frames, delay)
+music_fade_delay(volume, frames, delay)
+music_stop_delay(frames, delay)
+event_se4_load(event_id)
+capture_texture(name)
+set_configuration_paramater(config, value)
+get_configuration_paramater(config)
+get_item_data_paramater_s(-, item_param)
+get_item_data_paramater_i(-, item_param)
+set_person_with_flex_weapon(id, chara_def, x, y, z, dir, -)
+set_instance(id, name, x, y, z, dir)
+get_next_transform_chara_def(id, text, size)
+get_prev_transform_chara_def(id, text, size)
+attach_file_with_extension(id, file_name, extension)
+get_npc_id_list_from_regex(ids, max, pattern)
+btl_effect_manager_is_onmem_entry_se(se_name)
+btl_effect_create_se_use_se_pack(-, enable)
+btl_set_at(-, at_label, -, -, -, damage_rate)
+btl_set_mo(-, mo_label, enable, -)
+btl_is_transform(party_id)
+btl_search_mystic_attack(unit)
+btl_is_invalid_flex_weapon(unit, -)
+btl_is_hold_magic_arts_input(unit, arts)
+btl_get_magic_arts_flex_weapon(arts)
+btl_ai_select_target(unit)
+btl_effect_set_refer_se(effect, refer_effect)
+btl_fchat_set_flag(-, enable)
+btl_camera_set_fix_frame(frames)
+btl_bg_mystic_end(frames)
+set_render_string_parameter_color(render_string, param, color)
+set_render_string_parameter_vector2(render_string, param, vec)
+set_render_string_parameter_integer(render_string, param, value)
+set_render_string_parameter_boolean(render_string, param, enable)
+set_render_string_parameter_string(render_string, param, text)
+delete_render_string(render_string)
+party_id_to_friendship_member_id(party_id)
+get_event_ec_selection_next_index(selection_index)
+get_event_selection_type(selection_index)
+set_event_rank(rank)
+set_event_origin(name, pos)
+open_event_selection(text)
+move_dir(-, -, speed)
+get_menu_control_param_i(menu_control, param, index)
+set_menu_control_param_i(menu_control, param, index, value)
+set_menu_widget_param_i(menu_widget, param, value)
+move_menu_control_list(menu_control, -)
+fade_menu_control_string(menu_control, -, frames)
+fade_menu_widget_scene(menu_widget, -, frames)
+set_menu_widget_primitive_maker_param_f(menu_widget, param, value)
+footstep_sound_ctrl(enable)
+set_footstep_sound_ctrl(volume)
+btl_set_param(-, -, value)
+btl_set_param_i(-, -, value)
+btl_set_param_f(-, -, value)
+btl_set_effect_param(-, -, value)
+btl_set_effect_param_f(-, -, value)
+btl_init_effect_param(effect)
+btl_order_effect(effect, effect_id, -, unit)
+btl_is_ready_effect(effect)
+btl_start_system_fix(unit)
+btl_end_system_fix(unit)
+btl_start_fix_camera(unit, -)
+btl_end_fix_camera(unit, -)
+btl_set_fix_param(unit, -, -, -, -, -, angle, -, length)
+btl_set_fix_target(unit, -, -, -, -)
+btl_set_fix_pos(unit, pos)
+_btl_ai_get_magic_arts_id(unit, type_mask, target_mask, flags, check_tp, rates, chains)
+_btl_ai_check_guard(unit, -)
+_btl_ai_check_guard_magic(unit)
+_btl_ai_get_request_ovl_level(unit)
+_btl_ai_set_auto_item_request(unit, -, -, -)
+btl_hide_auto_item_request(unit)
+btl_check_not_item_use(unit, -)
+btl_is_enable_use_magic_arts_list(unit, arts)
+btl_get_over_limits_point_rate(unit)
+btl_get_over_limits_max_level(unit)
+btl_get_angle_range_enemy_num(unit, -, -, range)
+btl_get_range_party_num(unit, range)
+btl_get_skill_param(skill, index)
+btl_get_skill_param_f(skill, index)
+btl_set_work(-, -, value)
+btl_set_work_f(-, -, value)
+btl_create_effect_group(effect_group, unit, -, -)
+btl_regist_effect_group_effect(effect_group, effect)
+btl_add_effect_group_boot_command(effect_group, command)
+btl_set_effect_group_param(-, -, value)
+btl_set_change_control_mode(enable)
+btl_exec_fb(unit)
+btl_is_load_sebank(se_bank_id)
+register_stencil_order_effect_camera(effect, -, -, -, -)
+ef_play_se(-, se_name)
+ef_set_btl_effect_param(-, param, value)
+ef_get_btl_effect_param(-, param)
+set_mapdef(slot, -)
+set_mapdef_shifttime(slot, -)
+set_camera_from_relative(x, y, z, distance)
+get_camera_data(camera_data)
+set_camera_data(camera_data)
+get_bone_pos(pos, unit, bone)
+set_map_layer_param(layer_name, param, value)
+info_window_ex(-, -, ...)
+end_screen_blur(frames)
+set_chara_param(-, -, value)
+set_chara_param_f(-, -, value)
+set_effect_param(-, -, value)
+move_position(-, -, -, -, speed)
+addmove_id(-, -, -, -, frames)
+make_vector(-, -, -, -, w)
+set_hit_param(hit, param, value)
+get_hit_param(hit, param)
+get_item_count(item_id)
+get_bit_count(value)
+get_distance_2d(pos, pos)
+animate_sprite(sprite, member, from, to, frames)
+create_sprite(-, -, -, flags, x, y, -, -, -, -, frames)
+start_timer(-, warn_time)
+open_message(-, -, speaker, -, ...)
+open_window(-, flags, -, -, -, -, -, ...)
+
+rebirth.set_camera(x, y, z, angle_x, angle_y, fov)
+vesperia.btl_flush(-, frames, stays, back, packed_color)
+vesperia.btl_fade_out(unit, -, frames, packed_color)
+get_terrain_y(-, height, -)
+btl_ground_break(-, -, -, -, count)
+se_play_3d_delay(-, se_name, volume, x, y, z, -, -, delay)
+
+words
+id character or object (gadget) by its number
+chara_id character
+party_id party member
+unit unit in the battle
+target_unit unit in the battle that is the target
+unit_id unit in the battle
+owner unit the effect belongs to
+frames duration in frames
+frame frame
+msec duration in milliseconds
+seconds duration in seconds
+delay frames to wait before
+text text
+format text with printf placeholders such as %d and %s
+title title above the text
+param number of the setting
+item_param number of the item setting
+value new value
+pos address of a position (x, y, z)
+vec address of a vector (x, y, z)
+rot address of a rotation (x, y, z)
+scale address of a size (x, y, z)
+color address of a color (r, g, b, a)
+packed_color color as one number; 0xffffff is white
+glow_color address of a color (r, g, b, a)
+mtx address of a 4x4 matrix
+x position on the x axis
+y height
+z position on the z axis
+dir direction
+yaw direction
+angle angle
+speed speed
+volume volume
+pan balance between left and right
+panpot balance between left and right
+effect effect handle
+effect_id number of the effect
+effect_group effect group handle
+effect_name name of the effect
+arts arts
+arts_id arts
+item_id item
+skill skill
+motion_name name of the motion
+model_name name of the model
+file_name name of the file
+gadget_name name of the object
+name name
+chara_def name of the character definition
+extension file name ending
+scope_name name of the trigger area
+se_name name of the sound effect
+sound_name name of the sound
+music_name name of the music
+se_handle handle of a playing sound effect
+track_no track of the sound
+index index
+count number of entries
+max highest value
+min lowest value
+size size in bytes
+length length
+radius radius
+distance distance
+range distance up to which is searched
+thread thread handle
+callback function that is started as a thread or called later
+script name or number of the script that is started
+transform bone or part of the model
+bone bone of the model
+enable 1 on, 0 off
+hide 1 hidden, 0 shown
+pause 1 paused, 0 running
+disable 1 disabled, 0 enabled
+flag flag
+flag_no number of the flag
+scenario_flag number of the story flag
+buffer address of memory
+source address that is copied from
+power strength
+points address of a list of positions
+point_count number of positions
+wait what is waited for
+state state
+code result of the script
+lerp_frames frames for blending from the last motion
+blendtime frames for blending
+draw_priority order of drawing
+work_priority order of processing
+startframe first frame
+endframe last frame
+cutframe number of frames of the cut
+number number
+target_id character or object that is the target
+parent_id character or object it is attached to
+button button
+pad controller
+command address of the command structure
+render_string handle of the text on the screen
+menu_control handle of the menu control
+menu_widget handle of the menu widget
+window window
+message_window message window handle
+image image handle
+sprite sprite handle
+damage_rate factor for the damage
+at_label label of the attack collision
+mo_label label of the body collision
+attack_id number of the attack
+attack_status number of the attack's data
+fov field of view of the camera
+from address of a camera position
+at address of the point the camera looks at
+speaker who speaks
+event_type kind of event the sound belongs to
+map_change_type what happens to the sound when the map changes
+window_flag flags for the look and buttons of the window
+select_text choices, separated by a character
+cursor_index choice the cursor starts on
+degenerate_id number that btl_bg_degenerate_color_start returned
+found 1 if found
+abs absolute instead of relative
+ground_y height of the ground
+separator characters that separate the parts
+frequency how fast it shakes
+offset address of a shift (x, y, z)
+party_index place in the party
+order place in the party
+slot slot
+page page
+status number of the status value
+kind kind
+rate factor
+vol volume
+flutter how much it flutters
+cycle length of a cycle
+random random part
+immediately 1 at once
+only_pos 1 only the position, not the rotation
+repeat 1 repeated
+gald money
+orb_sheet Lilium Orb sheet
+screen_pos address of a position on the screen (x, y)
+terrain_name name of the ground
+message text or number of the message
+message_id text or number of the message
+motion_speed speed of the motion
+motion_time time in the motion
+target_group which side is searched
+delete_type how it ends
+warn_time frames before the end at which it warns

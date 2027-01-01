@@ -1,0 +1,7 @@
+# Tales of Rebirth has a second, short list of functions for the scripts of effects. The game has no names for them: these say what the code does.
+1 printf void
+2 wait
+3 start_effect
+4 rand_ranges
+5 exec_effect
+6 is_effect

@@ -1,0 +1,43 @@
+# Tales of Destiny 2: number, name, result type if it is not int. The game has no names for them: these say what the code does.
+1 open_message void
+2 wait void
+3 exec_local
+4 create_image
+5 create_sprite
+6 delete_image void
+7 delete_sprite void
+8 get_quiz
+9 rand
+10 get_chara_name char *
+11 get_item_name char *
+12 select
+13 close_window void
+15 animate_sprite void
+18 input_answer
+19 pack_rect
+22 start_timer void
+23 stop_timer void
+32 open_window
+33 finish void
+34 sprintf
+37 pick_random_items
+38 strcmp
+39 memcpy
+40 relocate void
+41 print_error void
+42 reset_score void
+43 get_thread_count
+44 get_party_index
+45 get_flag
+46 set_flag void
+47 count_answer void
+48 check_title
+49 add_title
+50 get_title_name char *
+51 memset void
+52 memmove void
+53 se_play void
+54 se_stop void
+60 get_image_width
+61 get_image_height
+62 shuffle void

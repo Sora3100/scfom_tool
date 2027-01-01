@@ -1,0 +1,314 @@
+{
+  "name": "scfom_tool",
+  "title": "SCFOM script decompiler and compiler (Tales of Destiny 2, Rebirth, Vesperia, Xillia, Xillia 2)",
+  "platform": "pc-x64",
+  "tests": {
+    "prebuild": [
+      [
+        "cargo",
+        "build",
+        "--release"
+      ]
+    ],
+    "requires": {
+      "tools": [
+        "cargo"
+      ]
+    },
+    "jobs": [
+      {
+        "name": "cli",
+        "cmd": [
+          "{py}",
+          "tests/cli.py",
+          "{root}/target/release/scfom_tool.exe"
+        ],
+        "requires": {
+          "tools": [
+            "cargo"
+          ]
+        }
+      },
+      {
+        "name": "exact_tod2",
+        "cmd": [
+          "{root}/target/release/scfom_tool.exe",
+          "--verify",
+          "{dump:roms}/tod2"
+        ],
+        "requires": {
+          "files": [
+            "{dump:roms}/tod2"
+          ]
+        }
+      },
+      {
+        "name": "exact_tor",
+        "cmd": [
+          "{root}/target/release/scfom_tool.exe",
+          "--verify",
+          "{dump:roms}/tor"
+        ],
+        "requires": {
+          "files": [
+            "{dump:roms}/tor"
+          ]
+        }
+      },
+      {
+        "name": "exact_tod2_psp",
+        "cmd": [
+          "{root}/target/release/scfom_tool.exe",
+          "--verify",
+          "{dump:roms}/tod2_psp"
+        ],
+        "requires": {
+          "files": [
+            "{dump:roms}/tod2_psp"
+          ]
+        }
+      },
+      {
+        "name": "exact_tor_psp",
+        "cmd": [
+          "{root}/target/release/scfom_tool.exe",
+          "--verify",
+          "{dump:roms}/tor_psp"
+        ],
+        "requires": {
+          "files": [
+            "{dump:roms}/tor_psp"
+          ]
+        }
+      },
+      {
+        "name": "exact_vesperia",
+        "cmd": [
+          "{root}/target/release/scfom_tool.exe",
+          "--verify",
+          "{dump:roms}/vesperia"
+        ],
+        "requires": {
+          "files": [
+            "{dump:roms}/vesperia"
+          ]
+        }
+      },
+      {
+        "name": "exact_vesperia_ps3",
+        "cmd": [
+          "{root}/target/release/scfom_tool.exe",
+          "--verify",
+          "{dump:roms}/vesperia_ps3"
+        ],
+        "requires": {
+          "files": [
+            "{dump:roms}/vesperia_ps3"
+          ]
+        }
+      },
+      {
+        "name": "exact_vesperia_360",
+        "cmd": [
+          "{root}/target/release/scfom_tool.exe",
+          "--verify",
+          "{dump:roms}/vesperia_360"
+        ],
+        "requires": {
+          "files": [
+            "{dump:roms}/vesperia_360"
+          ]
+        }
+      },
+      {
+        "name": "exact_vesperia_ps3_demo",
+        "cmd": [
+          "{root}/target/release/scfom_tool.exe",
+          "--verify",
+          "{dump:roms}/vesperia_ps3_demo"
+        ],
+        "requires": {
+          "files": [
+            "{dump:roms}/vesperia_ps3_demo"
+          ]
+        }
+      },
+      {
+        "name": "exact_vesperia_ps3_en",
+        "cmd": [
+          "{root}/target/release/scfom_tool.exe",
+          "--verify",
+          "{dump:roms}/vesperia_ps3_en"
+        ],
+        "requires": {
+          "files": [
+            "{dump:roms}/vesperia_ps3_en"
+          ]
+        }
+      },
+      {
+        "name": "exact_xillia_pc",
+        "cmd": [
+          "{root}/target/release/scfom_tool.exe",
+          "--verify",
+          "{dump:roms}/../xillia_coop/sfb"
+        ],
+        "requires": {
+          "files": [
+            "{dump:roms}/../xillia_coop/sfb"
+          ]
+        }
+      },
+      {
+        "name": "exact_x1_eu_sfb",
+        "cmd": [
+          "{root}/target/release/scfom_tool.exe",
+          "-g",
+          "xillia",
+          "--verify",
+          "{machine:ps3_games_dir}/Tales of Xillia/BLES01815/PS3_GAME/USRDIR/EXTRACT_TLTOOL/SFB"
+        ],
+        "requires": {
+          "files": [
+            "{machine:ps3_games_dir}/Tales of Xillia/BLES01815/PS3_GAME/USRDIR/EXTRACT_TLTOOL/SFB"
+          ]
+        }
+      },
+      {
+        "name": "exact_x1_eu_mnuscb",
+        "cmd": [
+          "{root}/target/release/scfom_tool.exe",
+          "-g",
+          "xillia",
+          "--verify",
+          "{machine:ps3_games_dir}/Tales of Xillia/BLES01815/PS3_GAME/USRDIR/EXTRACT_TLTOOL/MNUSCB"
+        ],
+        "requires": {
+          "files": [
+            "{machine:ps3_games_dir}/Tales of Xillia/BLES01815/PS3_GAME/USRDIR/EXTRACT_TLTOOL/MNUSCB"
+          ]
+        }
+      },
+      {
+        "name": "exact_x1_jp_sfb",
+        "cmd": [
+          "{root}/target/release/scfom_tool.exe",
+          "-g",
+          "xillia",
+          "--verify",
+          "{machine:ps3_games_dir}/Tales of Xillia/BLJS10120/PS3_GAME/USRDIR/EXTRACT_TLTOOL/SFB"
+        ],
+        "requires": {
+          "files": [
+            "{machine:ps3_games_dir}/Tales of Xillia/BLJS10120/PS3_GAME/USRDIR/EXTRACT_TLTOOL/SFB"
+          ]
+        }
+      },
+      {
+        "name": "exact_x1_jp_mnuscb",
+        "cmd": [
+          "{root}/target/release/scfom_tool.exe",
+          "-g",
+          "xillia",
+          "--verify",
+          "{machine:ps3_games_dir}/Tales of Xillia/BLJS10120/PS3_GAME/USRDIR/EXTRACT_TLTOOL/MNUSCB"
+        ],
+        "requires": {
+          "files": [
+            "{machine:ps3_games_dir}/Tales of Xillia/BLJS10120/PS3_GAME/USRDIR/EXTRACT_TLTOOL/MNUSCB"
+          ]
+        }
+      },
+      {
+        "name": "exact_x2_eu_sfb",
+        "cmd": [
+          "{root}/target/release/scfom_tool.exe",
+          "-g",
+          "xillia2",
+          "--verify",
+          "{machine:ps3_games_dir}/Tales of Xillia 2/BLES01962/PS3_GAME/USRDIR/EXTRACT_TLTOOL/SFB"
+        ],
+        "requires": {
+          "files": [
+            "{machine:ps3_games_dir}/Tales of Xillia 2/BLES01962/PS3_GAME/USRDIR/EXTRACT_TLTOOL/SFB"
+          ]
+        }
+      },
+      {
+        "name": "exact_x2_eu_mnuscb",
+        "cmd": [
+          "{root}/target/release/scfom_tool.exe",
+          "-g",
+          "xillia2",
+          "--verify",
+          "{machine:ps3_games_dir}/Tales of Xillia 2/BLES01962/PS3_GAME/USRDIR/EXTRACT_TLTOOL/MNUSCB"
+        ],
+        "requires": {
+          "files": [
+            "{machine:ps3_games_dir}/Tales of Xillia 2/BLES01962/PS3_GAME/USRDIR/EXTRACT_TLTOOL/MNUSCB"
+          ]
+        }
+      },
+      {
+        "name": "exact_x2_us_sfb",
+        "cmd": [
+          "{root}/target/release/scfom_tool.exe",
+          "-g",
+          "xillia2",
+          "--verify",
+          "{machine:ps3_games_dir}/Tales of Xillia 2/BLUS31397/PS3_GAME/USRDIR/EXTRACT_TLTOOL/SFB"
+        ],
+        "requires": {
+          "files": [
+            "{machine:ps3_games_dir}/Tales of Xillia 2/BLUS31397/PS3_GAME/USRDIR/EXTRACT_TLTOOL/SFB"
+          ]
+        }
+      },
+      {
+        "name": "exact_x2_us_mnuscb",
+        "cmd": [
+          "{root}/target/release/scfom_tool.exe",
+          "-g",
+          "xillia2",
+          "--verify",
+          "{machine:ps3_games_dir}/Tales of Xillia 2/BLUS31397/PS3_GAME/USRDIR/EXTRACT_TLTOOL/MNUSCB"
+        ],
+        "requires": {
+          "files": [
+            "{machine:ps3_games_dir}/Tales of Xillia 2/BLUS31397/PS3_GAME/USRDIR/EXTRACT_TLTOOL/MNUSCB"
+          ]
+        }
+      },
+      {
+        "name": "exact_x2_jp_sfb",
+        "cmd": [
+          "{root}/target/release/scfom_tool.exe",
+          "-g",
+          "xillia2",
+          "--verify",
+          "{machine:ps3_games_dir}/Tales of Xillia 2/BLJS10188/PS3_GAME/USRDIR/EXTRACT/SFB"
+        ],
+        "requires": {
+          "files": [
+            "{machine:ps3_games_dir}/Tales of Xillia 2/BLJS10188/PS3_GAME/USRDIR/EXTRACT/SFB"
+          ]
+        }
+      },
+      {
+        "name": "exact_x2_jp_mnuscb",
+        "cmd": [
+          "{root}/target/release/scfom_tool.exe",
+          "-g",
+          "xillia2",
+          "--verify",
+          "{machine:ps3_games_dir}/Tales of Xillia 2/BLJS10188/PS3_GAME/USRDIR/EXTRACT/MNUSCB"
+        ],
+        "requires": {
+          "files": [
+            "{machine:ps3_games_dir}/Tales of Xillia 2/BLJS10188/PS3_GAME/USRDIR/EXTRACT/MNUSCB"
+          ]
+        }
+      }
+    ]
+  }
+}

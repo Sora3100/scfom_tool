@@ -1,0 +1,45 @@
+name: Build
+
+# only when started by hand
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, name: windows-x64, file: scfom_tool.exe }
+          - { os: windows-11-arm, name: windows-arm64, file: scfom_tool.exe }
+          - { os: ubuntu-latest, name: linux-x64, file: scfom_tool }
+          - { os: ubuntu-24.04-arm, name: linux-arm64, file: scfom_tool }
+          - { os: macos-latest, name: macos-universal, file: scfom_tool }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - if: runner.os != 'macOS'
+        run: cargo build --release --locked
+      # one program for Intel and Apple Silicon
+      - if: runner.os == 'macOS'
+        run: |
+          rustup target add x86_64-apple-darwin aarch64-apple-darwin
+          cargo build --release --locked --target x86_64-apple-darwin --target aarch64-apple-darwin
+          mkdir -p target/release
+          lipo -create -output target/release/${{ matrix.file }} target/{x86_64,aarch64}-apple-darwin/release/${{ matrix.file }}
+          lipo target/release/${{ matrix.file }} -verify_arch x86_64 arm64
+      # the licences go along with the program
+      - run: |
+          mkdir dist
+          cp target/release/${{ matrix.file }} LICENSE THIRD_PARTY_LICENSES.txt dist/
+          cp "$(rustc --print sysroot)/share/doc/rust/COPYRIGHT-library.html" dist/RUST_LIBRARY_LICENSES.html
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scfom_tool-${{ matrix.name }}
+          path: dist
+          if-no-files-found: error

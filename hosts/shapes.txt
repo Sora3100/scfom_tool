@@ -1,0 +1,26 @@
+# Structures the scripts share. The games have no names for them: these are worked out from what the scripts do with them.
+# games | name | game functions that a function using the structure calls (all of them; with :n, the second argument is n) | members: offset name (~: a float; +: unsigned; !: has to be there)
+# Only for names: a structure gets them if every member it has is one of these. Members listed as `?` stay without a name.
+xillia | TimedEffect | btl_effect_boot btl_effect_delete | 0 effect, 4 action, 8 frame~, c active
+xillia | TimedGroup | btl_effect_group_set_param suspend | 0 effect_group, 4 param, 8 frame~, c active
+xillia | TimedSound | btl_effect_boot btl_get_param_f | 0 name, 64 frame~, 68 active, 6c ?~, 70 x~, 74 y~, 78 z~, 7c attach_gadget, 80 is_attached, 84 transform_id, 88 keep_after_script
+xillia | EffectBuffer | btl_effect_create_from_id strcpy | 0 owner_id, 4 target_id, 8 var_i, 28 var_f~, 48 is_after_magic, 4c after_magic_count, 50 after_magic_possible, 54 speed~, 58 color_pattern, 5c exec_frame~, 60 target_party_id, 64 var_str, e4 after_magic_exec_admit
+xillia | EffectBuffer | get_gadget_userbuffer strcpy | 0 owner_id, 4 target_id, 8 var_i, 28 var_f~, 48 is_after_magic, 4c after_magic_count, 50 after_magic_possible, 54 speed~, 58 color_pattern, 5c exec_frame~, 60 target_party_id, 64 var_str, e4 after_magic_exec_admit
+xillia | DeleteType | btl_effect_set_param:7 | 0! type, 4! frame~
+xillia | AttachPlace | btl_effect_set_param:527 | 0! transform_id+, 4! is_pos_only
+xillia | AttachTarget | btl_effect_set_param:527 | 0! enable, 4! gadget_id
+xillia | PartyRank | is_party get_party_count | 0! chara_id, 4! priority, 8! is_member
+xillia | ChatScene | voice_all_stop set_event_cut_parameter | 0 ?, 4 ?, 8! cut, c ?, 18c ?, 38c! voices
+vesperia | TimedEffect | btl_generate_effect btl_destroy_effect | 0 arts_id, 4 effect, 8 action, c frame~, 10 active
+vesperia | TimedGroup | btl_boot_effect_group suspend | 0 arts_id, 4 effect_group, 8 frame~, c active
+vesperia | TimedVoice | btl_set_param suspend | 0 frame~, 4 name, 24! done, 28 ?
+vesperia | TimedParam | btl_set_param suspend | 0! frame~, 4! value
+vesperia | EffectOrder | btl_order_effect suspend | 0 arts_id, 4 frame~, 8 active, c effect_id, 10 x~, 14 y~, 18 z~, 1c ?, 20 ?, 24 repeat, 28 ?
+vesperia | GenerateCommand | btl_add_effect_generate_command | 0 kind, 4 value~
+vesperia | BattleEvent | event_info | 0 reason, c arts, 14 ?, 15 ?, 58 unit, 5c arts_id, 60 is_guard, 64 ?
+destiny2 | Quiz | get_quiz | 34 ?, 36 ?, 38 result, 6c variant, 74! speakers
+destiny2 | QuizSettings | memset | 0 ?, 4! time, 8 ?, c! choices
+destiny2 | Result | count_answer | 0 answer, 4 timed_out, 5 is_right, 6 text
+destiny2 | SpriteChange | animate_sprite | 0 flags, 4 from, 2c to
+destiny2 | SpriteChange | pack_rect | 0 flags, 4 from, 2c to
+destiny2 | Question | open_message | 0 question, 4 replies, 24 timeout_reply

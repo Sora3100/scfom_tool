@@ -1,0 +1,907 @@
+# What the arguments and results of the games' functions mean: name(argument, ...) result
+#   word:ENUM   values are constants of that enum (xillia_constants.txt)
+#   @n          named after the constant given as argument n (from 1)
+#   -           nothing to say
+#   &word       the function writes to it
+#   word=Type   address of such a structure (vectors.h)
+# Functions of the same name do the same in all games.
+suspend(wait:SUSPEND, frames)
+is_suspend(id:CHARA, wait:SUSPEND) suspended
+is_gamestate(state:GAMESTATE)
+rand(max) random
+rand_f(max) random
+rand_range(min, max) random
+create_thread(callback) thread
+create_thread_(-, callback) thread
+thread(callback) thread
+is_thread(thread)
+destroy_thread(thread)
+update_thread(thread)
+get_thread_count() thread_count
+get_framerate() frame_time
+get_fps() fps
+get_global() global
+strcmp(text, text)
+strstr(text, text) found
+strlen(text) length
+strcpy(&text, text)
+strncpy(&text, text, length)
+strcat(&text, text)
+sprintf(&text, format)
+sprintf_(&text, format)
+split_string(&text, index, text, separator)
+split_string_max(text, separator) count
+memset(&buffer, value, size)
+memcpy(&buffer, source, size)
+sinf(angle) sin
+cosf(angle) cos
+tanf(angle) tan
+atan2f(x, z) angle
+sqrtf(-) root
+powf(-, -) power
+fabs(-) abs
+clamp(-, min, max) clamped
+cycle(angle, min, max) angle
+vec_add(&vec=Vec3, vec=Vec3, vec=Vec3)
+vec_subtract(&diff=Vec3, vec=Vec3, vec=Vec3)
+vec_scale(&vec=Vec3, vec=Vec3, scale)
+vec_length(vec=Vec3) length
+vec_length_sq(vec=Vec3) length_sq
+vec_length_xz(vec=Vec3) length
+vec_length_sq_xz(vec=Vec3) length_sq
+vec_normalize(&dir=Vec3, dir=Vec3) length
+vec_rotate_y(&vec=Vec3, vec=Vec3, angle)
+vec_cross(&normal=Vec3, vec=Vec3, vec=Vec3)
+vec_dot(vec=Vec3, vec=Vec3) dot
+vec_calc_angle(vec=Vec3, vec=Vec3) angle
+vec_transform_v3(&vec=Vec3, vec=Vec3, mtx=Matrix)
+mtx_identity(&mtx=Matrix)
+mtx_multiply(&mtx=Matrix, mtx=Matrix, mtx=Matrix)
+mtx_rotation_x(&mtx=Matrix, angle)
+mtx_rotation_y(&mtx=Matrix, angle)
+mtx_rotation_z(&mtx=Matrix, angle)
+mtx_translation(&mtx=Matrix, x, y, z)
+mtx_scaling(&mtx=Matrix, x, y, z)
+matrix_abstract(mtx=Matrix, &pos=Vec3, &rot=Vec3, &scale=Vec3)
+get_matrix(id:CHARA, &mtx=Matrix)
+set_matrix(id:CHARA, mtx=Matrix)
+quake3d(size=Vec3, frequency, frames)
+quake2d(size=Vec3, frequency, frames)
+get_free_id() id
+get_dir(id:CHARA) dir
+set_dir(id:CHARA, dir)
+get_pos(id:CHARA, &pos=Vec3)
+set_pos(id:CHARA, pos=Vec3)
+get_rotate(id:CHARA, &rot=Vec3)
+set_rotate(id:CHARA, rot=Vec3)
+get_scale(id:CHARA, &scale=Vec3)
+set_scale(id:CHARA, scale=Vec3)
+get_color(id:CHARA, &color=Color)
+set_color(id:CHARA, color=Color)
+get_glow_color(id:CHARA, &glow_color=Color)
+set_glow_color(id:CHARA, glow_color=Color)
+set_param(id:CHARA, param:CHARA_PARAM, value)
+get_param(id:CHARA, param:CHARA_PARAM) value
+get_motion(id:CHARA) motion_name
+set_motion(id:CHARA, motion_name, lerp_frames)
+set_motion_no_blend(id:CHARA, motion_name, start_frame)
+clear_motion(id:CHARA, channel:MOTION_CHANNEL)
+set_person(id:CHARA, chara_def, x, y, z, dir)
+delete_person(id:CHARA)
+is_gadget(id:CHARA) exists
+is_instance_gadget(id:CHARA) exists
+set_gadget(id:CHARA, model_name, x, y, z, dir)
+delete_gadget(id:CHARA)
+connect_gadget(id:CHARA, parent_id:CHARA)
+get_gadget_flag(id:CHARA, flag:GADGET_FLAG) flag
+set_gadget_flag(id:CHARA, flag:GADGET_FLAG, enable)
+get_gadget_id_from_name(gadget_name) gadget_id:CHARA
+get_gadget_name_from_id(id:CHARA) gadget_name
+get_gadget_userbuffer(id:CHARA) user_buffer
+set_gadget_userbuffer(id:CHARA, -, size)
+get_gadget_motion_speed(id:CHARA) motion_speed
+set_gadget_motion_speed(id:CHARA, motion_speed)
+get_gadget_motion_time(id:CHARA) motion_time
+set_gadget_motion_time(id:CHARA, motion_time)
+get_gadget_motion_totaltime(id:CHARA) motion_length
+get_gadget_work_priority(id:CHARA) work_priority
+set_gadget_work_priority(id:CHARA, work_priority)
+get_gadget_draw_priority(id:CHARA) draw_priority
+set_gadget_draw_priority(id:CHARA, draw_priority)
+set_gadget_pin(id:CHARA, transform:TRANSFORM)
+reset_gadget_pin(id:CHARA)
+attach_file(id:CHARA, file_name)
+move_pos(id:CHARA, x, y, z, frames)
+move_pos_spline(id:CHARA, points, point_count, frames)
+move_pos_spline_param(id:CHARA, points, point_count)
+cancel_move_pos(id:CHARA)
+pause_move_pos(id:CHARA, pause)
+get_move_pos_length_from_end(id:CHARA) rest_length
+move_dir_force(id:CHARA, dir, frames)
+get_terrain_y(&ground_y, -, pos=Vec3) found
+set_terrain(terrain_name, file_name, pos=Vec3, dir)
+delete_terrain(terrain_name)
+set_lookat(id:CHARA, target_id:CHARA, transform:TRANSFORM, offset, frames)
+reset_lookat(id:CHARA, frames)
+set_lookat_eye(id:CHARA, angle, rate, frames)
+reset_lookat_eye(id:CHARA, frames)
+set_emotional_balloon(id:CHARA, balloon:BALLOON)
+set_fixed_chara_light(id:CHARA)
+get_fixed_chara_light(id:CHARA)
+is_default_costume(id:CHARA)
+get_camera_at() camera_at
+get_camera_from() camera_from
+get_camera_up() camera_up
+set_camera_fov(fov, frames)
+set_camera_shifttime(seconds)
+set_camera_at(x, y, z)
+set_camera_from(x, y, z)
+set_event_camera(enable)
+set_map_camera_position(from=Vec3, at=Vec3)
+fadein(frames, color)
+fadeout(frames, color)
+crossfade(frames)
+set_quake_fadein(frames)
+set_quake_fadeout(frames)
+get_string(table_name, string_name) string
+atoi(text) number
+get_scenario_bitflag(scenario_flag:SCENARIO_FLAG) scenario_flag
+set_scenario_bitflag(scenario_flag:SCENARIO_FLAG, enable)
+get_scenario_flag_high() scenario_high
+get_scenario_flag_low() scenario_low
+get_scenario_route() route
+get_party_top() leader_id:CHARA
+get_item_num(item_id:ITEM) item_count
+change_map(map_name, x, y, z, dir)
+get_current_map_id() map_id
+set_scope(scope_name, points, point_count)
+set_scope_circle(scope_name, center, radius)
+set_scope_actinfo(scope_name, info:ACTINFO)
+set_scope_lookat(scope_name)
+disable_npc_from_id(npc_name)
+disable_npc_from_area(center, radius)
+set_environment(environment_name, frames)
+rt_sound_ready(event_name)
+rt_sound_go(event_name)
+set_stream(event_name)
+get_stream_length(stream_name) stream_length
+se_play_2d(track_no, se_name, volume, pan, event_type:SE_EVENT, map_change_type:SE_MAP_CHANGE)
+se_play_2d_delay(track_no, se_name, volume, pan, event_type:SE_EVENT, map_change_type:SE_MAP_CHANGE, delay)
+se_play_3d(track_no, se_name, volume, x, y, z, event_type:SE_EVENT, map_change_type:SE_MAP_CHANGE)
+se_os_2d(se_name, volume, pan)
+se_stop(track_no, msec)
+se_is_playing(track_no)
+music_play(music_name, volume, frames)
+movie(movie_name)
+system_window(text, select_text, window_flag:SYSTEM_WINDOW_FLAG, cursor_index) window
+get_system_window_result_index() selected
+get_system_window_result_operation() operation
+add_system_window_select_item(text)
+set_system_window_message_value(index, value)
+gamepad_is_press(pad, button:BUTTON)
+gamepad_is_on(pad, button:BUTTON)
+replace_texture(id:CHARA, material_name, texture_name)
+set_traction(id:CHARA, model_name, x, y, z, dir)
+set_wind(dir=Vec3, power, flutter, cycle, random)
+get_player_status_i(chara_id:CHARA, status:PLAYER_STATUS) @1
+set_player_status_i(chara_id:CHARA, status:PLAYER_STATUS, @1)
+get_lang() language
+printf_(format)
+
+# battle, Xillia
+btl_get_param_i(unit:SELF, param:PARAM) @2
+btl_get_param_f(unit:SELF, param:PARAM) @2
+btl_get_param_p(unit:SELF, param:PARAM) @2
+btl_set_param_i(unit:SELF, param:PARAM, @2)
+btl_set_param_f(unit:SELF, param:PARAM, @2)
+btl_set_param_p(unit:SELF, param:PARAM, @2)
+btl_get_flag(unit:SELF, flag:UNIT_FLAG) @2
+btl_set_flag(unit:SELF, flag:UNIT_FLAG, enable)
+btl_get_var(unit:SELF, var:UNIT_VAR) @2
+btl_set_var(unit:SELF, var:UNIT_VAR, @2)
+btl_get_script_id() script_id
+btl_get_encounter_type() encounter_type:ENCOUNTER
+btl_get_state() battle_state:BATTLE_STATE
+btl_is_unit(unit:SELF)
+btl_is_condition(unit:SELF, condition:CONDITION)
+btl_is_skill_enable(unit:SELF, skill:SKILL)
+btl_get_unit_direction(unit:SELF, target_unit:SELF) dir
+btl_get_nb_unit(kind:KIND) unit_count
+btl_get_unit(kind:KIND, index) unit
+btl_get_nb_live_unit(kind:KIND) unit_count
+btl_get_live_unit(kind:KIND, index) unit
+btl_set_cancel_point(unit:SELF, cancel_kind:CANCEL_POINT, start_frame, end_frame)
+btl_ai_emergency_attack(unit:SELF, arts:ARTS)
+btl_slave_interrupt_attack(unit:SELF, arts:ARTS)
+btl_get_magic_arts_rank(unit:SELF, arts:ARTS) arts_rank
+btl_get_magic_arts_kind(arts:ARTS) arts_kind:ARTS_KIND
+btl_effect_create_from_id(owner:SELF, effect_id:EFFECT_LABEL) effect
+btl_effect_create_from_name(owner:SELF, effect_name) effect
+btl_effect_boot(effect:SELF)
+btl_effect_delete(effect:SELF, delete_type:DELETE_TYPE)
+btl_effect_set_param(effect:SELF, param:EFFECT_PARAM, @2)
+btl_effect_get_param_i(effect:SELF, param:EFFECT_GET) @2
+btl_effect_get_param_f(effect:SELF, param:EFFECT_GET) @2
+btl_effect_get_param_p(effect:SELF, param:EFFECT_GET) @2
+btl_effect_group_set_param(effect_group, param:GROUP_SET, @2)
+btl_effect_set_loop_point(effect:SELF, loop_start, loop_end)
+btl_effect_set_se(effect:SELF, se_name, -, volume)
+btl_effect_set_se_volume(effect:SELF, -, volume)
+btl_attach_unit(unit:SELF, transform:TRANSFORM, parent_unit:SELF, parent_transform:TRANSFORM, offset, rot, only_pos)
+btl_detach_unit(unit:SELF, parent_unit:SELF)
+btl_set_element_damage_rate(unit:SELF, element:ELEMENT, damage_rate)
+btl_set_disable_input(input:DISABLE_INPUT, disable)
+btl_set_global_speed(speed, frames)
+btl_set_hide_target_cursor(hide)
+btl_entry_enemy(unit_id:UNIT_ID, group, immediately, pos, dir) enemy
+btl_bg_get_radius() field_radius
+btl_camera_set_fix_type(type:CAMERA_FIX)
+btl_camera_set_fix_unit(unit:SELF)
+btl_camera_set_fix_rate(rate)
+btl_camera_set_fix_dist(distance)
+btl_camera_set_fix_rot(rot_x, rot_y, rot_z)
+btl_camera_set_fix_pos(x, y, z)
+btl_camera_set_fix_fov(fov)
+btl_camera_hold_fix_eye(enable)
+btl_camera_hold_fix_pos(enable)
+btl_result_camera_set(from=Vec3, at=Vec3, fov)
+btl_interface_action_button_is_exist(action_button)
+btl_interface_action_button_destroy(action_button)
+btl_interface_action_button_create_3d(-, button:BUTTON, button_type:ACTION_BUTTON, pos) action_button
+
+# battle, Vesperia
+btl_get_param(unit:SELF, param) -
+btl_set_param(unit:SELF, param, -)
+btl_is_chara(unit:SELF)
+btl_get_chara_no(index) unit
+btl_get_chara_num() unit_count
+btl_get_work(unit:SELF, work) -
+btl_set_work(unit:SELF, work, -)
+btl_get_work_f(unit:SELF, work) -
+btl_set_work_f(unit:SELF, work, -)
+btl_check_flag(unit:SELF, flag)
+btl_start_magic_arts(arts)
+btl_disp_magic_arts_name(unit:SELF, arts)
+btl_disp_magic_arts_string(unit:SELF, string_id)
+btl_get_magic_arts_use_count(unit:SELF, arts) use_count
+btl_set_magic_arts_use_count(unit:SELF, arts, use_count)
+btl_get_magic_arts_param(arts, param) -
+btl_check_use_magic_arts(unit:SELF, arts)
+btl_check_auto_magic_arts(unit:SELF, arts)
+btl_is_use_skill(unit:SELF, skill)
+btl_check_status_tc(unit:SELF, status)
+btl_clear_status_tc(unit:SELF, status)
+btl_get_tactics(unit:SELF, tactics)
+btl_request(unit:SELF, request, request_param)
+_btl_ai_get_magic_arts_id(unit:SELF, -, -, -, -, -, chains) arts_id
+btl_get_battle_state() battle_state
+get_btl_rank() rank
+btl_quake(power, frames, -, interval)
+btl_set_ui_enable(enable, frames)
+btl_set_cursor_draw(enable)
+btl_fade_in(unit:SELF, -, frames)
+btl_fade_out(unit:SELF, -, frames, color)
+btl_flush(-, frames, stays, back, color)
+btl_get_pad_button_on(unit:SELF, button)
+btl_get_pad_button_press(unit:SELF, button)
+btl_get_range_enemy_num(unit:SELF, range) enemy_count
+btl_search_area(pos=Vec3, unit:SELF, target_group, radius) found_unit
+btl_reset_chara_hit_list(unit:SELF)
+btl_get_mission_complete() mission_complete
+btl_set_mission_complete(mission, complete)
+btl_ground_break(unit:SELF, x, z, radius)
+btl_load_sebank(se_bank) se_bank_id
+btl_delete_sebank(se_bank_id)
+btl_start_degenerate_bg(unit:SELF, frames, life, red, green, blue)
+btl_end_degenerate_bg(unit:SELF)
+btl_create_chara_request(create_request) unit
+btl_set_mystic_suspend_act(mystic_suspend)
+btl_get_mystic_suspend_act() mystic_suspend
+create_effect(&effect, effect_name) effect
+destroy_effect(effect)
+is_effect(effect)
+get_effect_arg(index) effect_arg
+get_effect_param(effect, param) -
+set_effect_param(effect, param)
+set_effect_param_by_btl_ef_file(effect, effect_file)
+get_speed_rate_by_btl_ef_file(effect_file) speed_rate
+set_effect_scene_time(effect, scene_time)
+get_effect_scene_time(effect) scene_time
+set_effect_scene_motion(effect, motion_name)
+btl_set_effect_param(effect, param, -)
+btl_set_effect_param_f(effect, param, -)
+btl_get_effect_param_f(effect, param) -
+btl_generate_effect(effect, effect_name)
+btl_destroy_effect(effect)
+btl_is_play_effect(effect)
+btl_set_effect_link(effect, effect)
+btl_add_effect_generate_command(effect_group, command)
+btl_add_effect_group_command(effect_group, command)
+btl_set_effect_generate_command(command, command_type, value)
+btl_set_effect_group_param(effect_group, param)
+btl_boot_effect_group(effect_group)
+btl_add_effect_attack_status_set(effect, frame, attack_status)
+btl_add_effect_hit_link(effect, effect)
+btl_before_effect_degenerate(effect)
+btl_set_all_effect_pause(pause)
+btl_set_camera_pause(pause)
+btl_end_mystic_bg(white)
+set_mapdef(-, mapdef_name)
+set_mapdef_shifttime(-, seconds)
+set_camera(camera_name)
+set_camera_target(target)
+set_screen_blur_enable(enable)
+set_screen_blur_level(-, blur_level)
+set_screen_blur_scale(-, blur_scale)
+set_rotate_bone_direct(id, bone, x, y, z)
+window_move(window, x, y)
+get_item_request_setting() item_request
+
+# Vesperia: `_ex` takes more arguments than the function without it
+set_motion_ex(id:CHARA, motion_name, lerp_frames, -, -)
+set_motion_define_ex(id:CHARA, -, motion_name)
+move_pos_ex(id:CHARA, x, y, z, frames, speed)
+set_weather_ex(weather, time)
+info_window_ex(title, text)
+get_gadget_arg_ex(id:CHARA, index)
+set_pos_ex(id:CHARA, pos=Vec3, &hit, -, -)
+
+# from the PC version of Xillia
+set_scope_enable(scope_name, enable)
+gamepad_is_release(pad, button:BUTTON)
+gamepad_is_repeat(pad, button:BUTTON)
+btl_interface_information_disp(text, kind:INFORMATION_KIND, icon:INFORMATION_ICON)
+btl_interface_hide_mystic(hide, frames)
+btl_set_skill_enable(unit:SELF, skill:SKILL, enable)
+get_player_skill_enable(chara_id:CHARA, skill:SKILL)
+set_player_skill_enable(chara_id:CHARA, skill:SKILL, enable)
+get_player_skill_learn(chara_id:CHARA, skill:SKILL)
+set_player_skill_learn(chara_id:CHARA, skill:SKILL, learned)
+get_player_status_f(chara_id:CHARA, status:PLAYER_STATUS) @1
+get_player_status_s(chara_id:CHARA, status:PLAYER_STATUS) @1
+set_item_num(item_id:ITEM, item_count)
+add_item_num(item_id:ITEM, item_count)
+request_get_item_normal(item_id:ITEM, item_count)
+get_item_data_paramater_i(item_id:ITEM, param:ITEM_DATA) @2
+get_item_data_paramater_s(item_id:ITEM, param:ITEM_DATA) @2
+get_item_data_paramater_f(item_id:ITEM, param:ITEM_DATA) @2
+btl_have_motion(unit:SELF, motion:MOTION)
+btl_set_timer(unit:SELF, flag_id:UNIT_FLAG, frames)
+btl_set_condition(unit:SELF, condition:CONDITION, enable, time_rate, effect)
+btl_get_pos_direction(unit:SELF, pos) dir
+btl_get_bone_pos(unit:SELF, &pos, transform:TRANSFORM, abs)
+btl_get_bone_matrix(unit:SELF, &mtx, transform:TRANSFORM, abs)
+btl_set_element_endurance(unit:SELF, element:ELEMENT, value)
+btl_effect_group_create(owner:SELF) effect_group
+btl_effect_create_se_use_se_pack(owner:SELF, -) effect
+btl_effect_is_ready(effect)
+btl_get_magic_arts_effect(arts:ARTS) effect_id:EFFECT_LABEL
+btl_is_magic_arts_divergence(arts:ARTS)
+btl_is_magic_arts_learn(unit:SELF, arts:ARTS)
+btl_is_magic_arts_enable(unit:SELF, arts:ARTS)
+btl_get_magic_arts_target(arts:ARTS)
+btl_get_magic_arts_range(arts:ARTS) range
+btl_ai_attack(unit:SELF, arts:ARTS)
+btl_ai_select_target_party(unit:SELF, arts:ARTS) target_unit
+btl_ai_set_priority_target(unit:SELF, target_unit:SELF, frames)
+btl_ai_create_link(unit:SELF, link_partner:SELF)
+btl_ai_search_safety_pos(unit:SELF, &pos)
+btl_ai_approach_point(unit:SELF, pos, arts:ARTS)
+btl_get_unit_distance(unit:SELF, target_unit:SELF, -) distance
+btl_get_unit_sq_distance(unit:SELF, target_unit:SELF, -) sq_distance
+btl_get_priority_unit() priority_unit
+btl_release_over_kill(unit:SELF)
+btl_bg_degenerate_color_start(color=Color, frames) degenerate_id
+btl_bg_degenerate_color_end(degenerate_id, frames)
+set_gadget_morph_lerp(id:CHARA, lerp_frames)
+set_facial_eye(id:CHARA, motion_name)
+set_facial_mouth(id:CHARA, motion_name)
+get_blink_motion(id:CHARA) blink_motion
+delete_emotional_balloon(id:CHARA)
+disconnect_gadget(id:CHARA, parent_id:CHARA)
+detach_file(id:CHARA, file_name)
+move_dir_no_motion(id:CHARA, dir, frames)
+music_fade(volume, frames)
+se_set_volume(track_no, volume, msec)
+vec_normalize_xz(&vec, vec)
+event(event_name)
+chat_message(text)
+message_window(text)
+enable_navigation_map(enable)
+get_stream_time() stream_time
+get_camera_fov() fov
+is_party(chara_id:CHARA)
+get_friendship_value(member_id) friendship
+get_party_count() party_count
+get_party_id(party_index) chara_id
+get_party_order(chara_id) party_index
+get_game_speed() game_speed
+load_file(id:CHARA, file_name)
+unload_file(id:CHARA, file_name)
+reset_dynamics_of_id(id:CHARA)
+calculate_event_origin_position(&pos, pos)
+calculate_event_origin_rotation(&rot, rot)
+get_type_from_event_character_list(index) chara_type
+get_unique_name_from_event_character_list(index) unique_name
+get_parent_unique_name_from_event_character_list(index) parent_name
+get_chara_def_name_from_event_character_list(index) chara_def
+get_character_id_from_event_character_list(index) chara_id
+get_parent_character_id_from_event_character_list(index) parent_id
+get_weapon_flag_from_event_character_list(index) weapon_flag
+get_event_character_list_count() chara_count
+get_current_event_selection_id() selection_id
+get_next_event_selection_id(selection_id, selection_index) next_selection_id
+set_current_event_selection_id(selection_id)
+get_current_event_scene_id() scene_id
+get_event_selection_bitflag_by_flag(flag_no)
+set_event_selection_bitflag_by_name(flag_name, value)
+get_transform_id_from_body_parts_id(body_parts) transform
+get_transform_offset_from_body_parts_id(body_parts, &offset)
+get_selected_event_selection_index() selection_index
+to_upper(&text)
+
+# Rebirth
+wait(wait:WAIT, @1)
+env() env
+exec_global(script) thread
+exec_local(callback) thread
+move_position(chara_id, x, y, z)
+get_position_id(chara_id) pos
+get_position_2d(pos) screen_pos
+get_free_pos(&pos)
+get_direction(x, z) dir
+set_direction(chara_id, dir)
+get_distance(pos, pos) distance
+rot_vector(&vec, rot)
+make_vector(&vec, x, y, z)
+set_chara_param(chara_id, param, -)
+set_chara_param_f(chara_id, param, -)
+get_chara_param(chara_id, param) -
+get_chara_param_f(chara_id, param) -
+set_field_param(x, z)
+get_field_param(x, z) -
+destroy_id(id)
+destroy_id_2(id)
+is_id(id)
+addmove_id(chara_id, x, y, z)
+blow_object(-, pos, radius)
+fade(frames, r, g, b)
+message(-, -, -, text) message_window
+sound(sound_id, volume, pos)
+voice(voice_id, volume, pos) id
+music(music_id, volume, frames)
+set_flag(flag_no, value)
+get_flag(flag_no) flag
+set_pause(pause)
+vibrate_pad(chara_id, frames, power)
+create_item(item_id, pos)
+create_hit(-) hit
+get_macro_result(thread) result
+check_wait(-)
+check(type, pos)
+get_mission_title(mission) title
+set_scenario(-, value)
+add_score(score_kind, chara_id, points)
+
+# Destiny 2
+open_message(window, -, title, text)
+open_window(window, -, x, y, width, height, text)
+close_window(window)
+create_image(image, picture, chara_id) image
+create_sprite(sprite, image) sprite
+delete_image(image, frames)
+delete_sprite(sprite, frames)
+get_image_width(image) width
+get_image_height(image) height
+get_chara_name(chara_id) chara_name
+get_item_name(item_id) item_name
+get_title_name(title) title_name
+add_title(chara_id, title)
+check_title(chara_id, title)
+get_party_index(chara_id) party_index
+select(-, x, y, count, cursor) choice
+input_answer(text, x, y, -, answer) is_right
+pack_rect(x, y, width, height) rect
+start_timer(time)
+finish(result)
+count_answer(is_right)
+pick_random_items(&item_ids, count, category)
+relocate(-, stride, count, base)
+shuffle(&list, size, count)
+memmove(&buffer, source, size)
+se_play(se_id)
+
+start_effect(effect, -)
+rand_ranges(min, max, min, max) random
+exec_effect(script) thread
+is_effect(effect)
+
+# menus (Xillia): the enums are those the PC game still has for its menu system, whose names and values fit the functions
+get_menu_control_param_i(control, type:MENU_CONTROL, param:CONTROL_I) @3
+set_menu_control_param_i(control, type:MENU_CONTROL, param:CONTROL_I, @3)
+get_menu_control_param_f(control, type:MENU_CONTROL, param:CONTROL_F) @3
+set_menu_control_param_f(control, type:MENU_CONTROL, param:CONTROL_F, @3)
+get_menu_control_param_s(control, type:MENU_CONTROL, param:CONTROL_S) @3
+set_menu_control_param_s(control, type:MENU_CONTROL, param:CONTROL_S, @3)
+get_menu_widget_param_i(widget, param:WIDGET_I) @2
+set_menu_widget_param_i(widget, param:WIDGET_I, @2)
+get_menu_widget_param_f(widget, param:WIDGET_F) @2
+set_menu_widget_param_f(widget, param:WIDGET_F, @2)
+get_menu_widget_param_s(widget, param:WIDGET_S) @2
+set_menu_widget_param_s(widget, param:WIDGET_S, @2)
+get_menu_widget_param_v(widget, param:WIDGET_V, &@2)
+set_menu_widget_param_v(widget, param:WIDGET_V, @2)
+get_menu_widget_param_m(widget, param:WIDGET_M, &@2)
+set_menu_widget_param_m(widget, param:WIDGET_M, @2)
+set_menu_widget_primitive_maker_param_i(widget, param:MAKER_I, @2)
+set_menu_widget_primitive_maker_param_f(widget, param:MAKER_F, @2)
+set_menu_widget_primitive_shader_type(widget, shader_type:MENU_SHADER)
+set_menu_widget_primitive_blend_set(widget, blend_set:MENU_BLEND)
+set_menu_widget_primitive_render_pass_type(widget, render_pass_type:MENU_RENDER_PASS)
+set_menu_widget_primitive_texture(widget, texture_name)
+get_menu_environment(param:MENU_ENV) @1
+set_menu_environment(param:MENU_ENV, @1)
+get_menu_environment_f(param:MENU_ENV_F) @1
+set_menu_environment_f(param:MENU_ENV_F, @1)
+get_menu_environment_s(param:MENU_ENV_S) @1
+set_menu_environment_s(param:MENU_ENV_S, @1)
+set_menu_environment_pack_color(param:MENU_ENV_COLOR, @1)
+set_menu_camera_f(param:MENU_CAMERA, @1)
+set_menu_focus_param_i(param:MENU_FOCUS_I, cursor_move_type:CURSOR_MOVE)
+get_menu_gadget_param_i(gadget, param:MENU_GADGET_I) @2
+set_menu_gadget_param_i(gadget, param:MENU_GADGET_I, @2)
+fade_menu_control_string(control, fade_type:STRING_FADE, frames)
+fade_menu_control_string_by_define(control, fade_name)
+fade_menu_widget_scene(widget, fade_type:WIDGET_FADE, frames)
+fade_menu_widget_scene_by_define(widget, fade_name)
+fade_menu_gadget_scene_by_define(gadget, fade_name)
+is_fade_menu_widget_scene(widget)
+move_menu_control_list(control, request:LIST_MOVE)
+move_menu_widget_scene_by_define(widget, move_name)
+move_menu_gadget_scene_by_define(gadget, move_name)
+move_menu_widget_scene_by_position(widget, pos, frames)
+replace_menu_widget_texture(widget, texture_name, new_texture)
+replace_menu_widget_texture_detail(widget, texture_name, new_texture, -, -)
+reset_menu_widget_texture(widget, texture_name)
+set_menu_widget_icon_texture(widget, texture_name, icon_name)
+begin_menu_variable_set(target:VARIABLE_SET, -, -)
+end_menu_variable_set(target:VARIABLE_SET)
+set_menu_variable_integer(target:VARIABLE_SET, variable_name, value, -)
+get_menu_variable_integer(target:VARIABLE_SET, variable_name) value
+get_menu_variable_string(target:VARIABLE_SET, variable_name, &text, size)
+is_menu_command_input(-, -, command, check:COMMAND_INPUT) is_input
+boot_menu(boot_data=SMenuBootData)
+exit_menu(exit_data=SMenuExitData)
+new_menu_widget(create_data=SMenuWidgetCreateData) widget
+new_menu_widget_instance(widget) widget
+new_menu_control(create_data=SMenuControlCreateData) control
+new_menu_gadget(create_data) gadget
+delete_menu_widget(widget)
+delete_menu_gadget(gadget)
+is_menu_widget(widget)
+is_menu_control(control)
+is_menu_gadget(gadget)
+get_menu_identifier(name) identifier
+get_menu_widget_id_from_identifier(identifier) widget
+get_menu_control_id_from_identifier(identifier) control
+connect_menu_widget(widget, parent_widget, transform_name)
+disconnect_menu_widget(widget, parent_widget)
+is_menu_widget_exist_transform(widget, transform_name)
+get_menu_widget_position_from_transform(widget, &pos, transform_name, -, -)
+set_menu_widget_visibility_always(widget, transform_name, visible)
+set_menu_widget_visibility_always_with_children(widget, transform_name, visible)
+set_menu_widget_base_color(widget, color)
+set_menu_widget_motion(widget, motion_name)
+set_menu_widget_motion_once(widget, motion_name)
+set_menu_widget_motion_define(widget, motion_name)
+clear_menu_widget_motion(widget, -)
+is_menu_widget_motion_end(widget, -) is_motion_end
+change_menu_control_focus(control, frames)
+change_menu_control_focus_delay(control, frames)
+jump_menu_control_focus(control, -)
+kill_menu_control_focus(frames)
+kill_menu_control_focus_delay(frames)
+set_menu_control_string(control, text, -)
+set_menu_control_string_base_color(control, color)
+attach_menu_control_list_adapter(control, adapter)
+attach_menu_control_list_adapter_with_argument(control, adapter, adapter_argument)
+update_menu_control_list_adapter(control, -)
+get_menu_definition_int(definition_name) definition
+get_menu_definition_float(definition_name) definition
+get_menu_definition_string(definition_name) definition
+get_menu_definition_string_dictionary(definition_name) text
+get_menu_definition_color(definition_name, &color)
+get_menu_definition_fade(definition_name, &fade=SMenuDefinitionFadeData)
+get_menu_definition_move(definition_name, &move=SMenuDefinitionMoveData)
+get_menu_definition_pack_color(definition_name, &pack_color)
+play_menu_se(se_data=SMenuPlaySEData)
+add_growth_menu_scene_permission_list(maker:PERMISSION_LIST, -)
+command_menu_growth_scene(growth_command=SMenuGrowthCommand)
+command_growth_menu_arrow(command:GROWTH_ARROW, -)
+get_menu_growth_scene_param_i(param:GROWTH_I) @1
+set_menu_growth_scene_param_i(param:GROWTH_I, @1)
+get_menu_growth_scene_param_f(param:GROWTH_F) @1
+set_menu_growth_scene_param_f(param:GROWTH_F, @1)
+get_growth_learn_data_paramater_i(chara_id:CHARA, -, -, param:GROWTH_LEARN) @4
+get_growth_model_data_from_node_i(node_id, param:GROWTH_NODE_I) @2
+get_growth_model_data_from_skill_node_i(skill_node_id, param:GROWTH_SKILL_NODE_I) @2
+get_growth_status_fixed_param_i(param:GROWTH_FIXED_I) @1
+get_growth_status_variable_param_i(chara_id:CHARA, param:GROWTH_VARIABLE_I) @2
+get_growth_status_orb_param_i(chara_id:CHARA, orb_sheet, param:GROWTH_ORB_I) @3
+get_growth_status_num_orb_sheet(chara_id:CHARA) orb_sheet_count
+get_growth_status_next_enable_orb_sheet(chara_id:CHARA, orb_sheet) orb_sheet
+is_growth_status_release_flag(chara_id:CHARA, orb_sheet, kind:GROWTH_RELEASE, id) is_released
+is_growth_status_releasable_node(chara_id:CHARA, orb_sheet, node_id)
+find_growth_first_essential_skill_node_id(chara_id:CHARA, orb_sheet) node_id
+initialize_menu_battle_database(database:MENU_DATABASE)
+terminate_menu_battle_database(database:MENU_DATABASE)
+get_menu_magic_arts_data_paramater_i(arts:ARTS, param:MENU_ARTS) @2
+get_menu_magic_arts_data_paramater_s(arts:ARTS, param:MENU_ARTS) @2
+get_menu_strategy_data_paramater_i(strategy:STRATEGY, param:MENU_STRATEGY) @2
+get_menu_strategy_data_paramater_s(strategy:STRATEGY, param:MENU_STRATEGY) @2
+get_menu_unit_status_data_paramater_i(unit_id:UNIT_ID, param:MENU_UNIT, -) @2
+get_menu_unit_status_data_paramater_f(unit_id:UNIT_ID, param:MENU_UNIT, -) @2
+get_menu_unit_status_data_paramater_s(unit_id:UNIT_ID, param:MENU_UNIT, -) @2
+get_event_list_data_parameter_i(event_list_id:EVENT_LIST, param:EVENT_LIST_DATA, -) @2
+get_event_list_data_parameter_s(event_list_id:EVENT_LIST, param:EVENT_LIST_DATA, -) @2
+is_event_list_new_flag(event_list_id:EVENT_LIST)
+is_event_list_update_flag(event_list_id:EVENT_LIST)
+set_event_list_new_flag(event_list_id:EVENT_LIST, is_new)
+set_event_list_update_flag(event_list_id:EVENT_LIST, is_updated)
+get_fame_data_parameter_i(fame:FAME, param:FAME_DATA, -) @2
+get_fame_data_parameter_s(fame:FAME, param:FAME_DATA, -) @2
+is_fame_flag(fame:FAME) has_fame
+set_fame_flag(fame:FAME, enable)
+request_get_fame(fame:FAME, flag:FAME_REQUEST)
+get_grade_shop_data_parameter_i(grade_shop_id:GRADE_SHOP, param:GRADE_SHOP_DATA, -) @2
+get_grade_shop_data_parameter_s(grade_shop_id:GRADE_SHOP, param:GRADE_SHOP_DATA, -) @2
+is_grade_shop_flag(grade_shop_id:GRADE_SHOP) is_bought
+set_grade_shop_flag(grade_shop_id:GRADE_SHOP, enable)
+get_world_map_data_parameter_i(world_map_id, param:WORLD_MAP_DATA, -) @2
+get_world_map_data_parameter_f(world_map_id, param:WORLD_MAP_DATA, -) @2
+get_world_map_data_parameter_s(world_map_id, param:WORLD_MAP_DATA, -) @2
+get_battle_book_data_parameter_i(battle_book_id:BATTLE_BOOK, param:BATTLE_BOOK_DATA, -) @2
+get_battle_book_data_parameter_s(battle_book_id:BATTLE_BOOK, param:BATTLE_BOOK_DATA, -) @2
+get_battle_book_data_line_text(battle_book_id:BATTLE_BOOK, line, &text, size)
+get_chat_link_list_data_parameter_i(chat_link_id, param:CHAT_LINK_DATA, -) @2
+get_chat_link_list_data_parameter_s(chat_link_id, param:CHAT_LINK_DATA, -) @2
+get_play_record_parameter_i(record:PLAY_RECORD, param:PLAY_RECORD_DATA, -) @2
+get_play_record_parameter_f(record:PLAY_RECORD, param:PLAY_RECORD_DATA, -) @2
+get_play_record_parameter_s(record:PLAY_RECORD, param:PLAY_RECORD_DATA, -) @2
+set_play_record_parameter_i(record:PLAY_RECORD, param:PLAY_RECORD_DATA, @2, -)
+btl_add_record_value(record:PLAY_RECORD, added)
+get_play_time(kind:PLAY_TIME, &play_time=SPlayTime)
+set_play_time(kind:PLAY_TIME, play_time=SPlayTime)
+get_shop_build_parameter_i(category:SHOP_BUILD, param:SHOP_BUILD_PARAM, -) @2
+set_shop_build_parameter_i(category:SHOP_BUILD, param:SHOP_BUILD_PARAM, @2)
+collect_new_shop_build_item(category:SHOP_BUILD, -, -, &item_ids, size) item_count
+collect_price_cut_item(category:SHOP_BUILD, -, -, &item_ids, size) item_count
+get_skill_data_paramater_i(skill:SKILL, param:SKILL_DATA) @2
+get_skill_data_paramater_s(skill:SKILL, param:SKILL_DATA) @2
+get_auto_item_data_paramater_s(auto_item_id:AUTO_ITEM, param:AUTO_ITEM_DATA) @2
+get_auto_item_slot_paramater_i(page, slot, param:AUTO_ITEM_SLOT) @3
+set_auto_item_slot_paramater_i(page, slot, param:AUTO_ITEM_SLOT, @3)
+get_item_data_paramater_a(item_id:ITEM, param:ITEM_DATA, &values, count)
+get_configuration_paramater(param:CONFIG) @1
+set_configuration_paramater(param:CONFIG, @1)
+add_configuration_paramater(param:CONFIG, added)
+get_party_paramater(param:PARTY_PARAM) @1
+set_party_paramater(param:PARTY_PARAM, @1)
+check_player_condition(chara_id:CHARA, condition:PLAYER_CONDITION, -) has_condition
+cure_player_condition(chara_id:CHARA, condition:PLAYER_CONDITION)
+set_player_condition(chara_id:CHARA, condition:PLAYER_CONDITION)
+add_player_status_i(chara_id:CHARA, status:PLAYER_STATUS, added)
+get_player_status_color(chara_id:CHARA, status:PLAYER_STATUS, &@2)
+set_player_status_color(chara_id:CHARA, status:PLAYER_STATUS, @2)
+get_player_status_matrix(chara_id:CHARA, status:PLAYER_STATUS, &@2)
+set_player_status_matrix(chara_id:CHARA, status:PLAYER_STATUS, @2)
+get_player_status_unsigned_i(chara_id:CHARA, status:PLAYER_STATUS) @2
+set_player_status_unsigned_i(chara_id:CHARA, status:PLAYER_STATUS, @2)
+get_player_status_rate_i(chara_id:CHARA, status:PLAYER_STATUS) rate
+get_player_status_rate_f(chara_id:CHARA, status:PLAYER_STATUS) rate
+get_player_fixed_status_i(status:FIXED_STATUS) @1
+get_player_fixed_status_f(status:FIXED_STATUS) @1
+get_player_strategy(chara_id:CHARA, kind:STRATEGY_KIND) strategy
+set_player_strategy(chara_id:CHARA, kind:STRATEGY_KIND, strategy:STRATEGY)
+get_player_slot_magic_arts(chara_id:CHARA, page:SLOT_PAGE, slot:SLOT_ARTS) arts
+set_player_slot_magic_arts(chara_id:CHARA, page:SLOT_PAGE, slot:SLOT_ARTS, arts:ARTS)
+get_player_slot_shortcut_user(chara_id:CHARA, page:SLOT_PAGE, slot:SLOT_SHORTCUT) user_id
+get_player_slot_shortcut_magic_arts(chara_id:CHARA, page:SLOT_PAGE, slot:SLOT_SHORTCUT) arts
+set_player_slot_shortcut(chara_id:CHARA, page:SLOT_PAGE, slot:SLOT_SHORTCUT, arts:ARTS, user_id:CHARA)
+get_player_magic_arts_learn(chara_id:CHARA, arts:ARTS) is_learned
+set_player_magic_arts_learn(chara_id:CHARA, arts:ARTS, learned)
+get_player_magic_arts_enable(chara_id:CHARA, arts:ARTS) is_enabled
+set_player_magic_arts_enable(chara_id:CHARA, arts:ARTS, enable)
+get_player_magic_arts_count(chara_id:CHARA, arts:ARTS) use_count
+set_player_magic_arts_count(chara_id:CHARA, arts:ARTS, use_count)
+get_player_magic_arts_rank(chara_id:CHARA, arts:ARTS) rank
+get_player_equipment(chara_id:CHARA, &equipment=SPlayerEquipment)
+get_player_attachment(chara_id:CHARA, &attachment=SPlayerAttachment)
+update_player_status(chara_id:CHARA)
+get_next_party_id(chara_id:CHARA) chara_id
+get_previous_party_id(chara_id:CHARA) chara_id
+get_gald() gald
+set_gald(gald)
+add_gald(added_gald)
+gamepad_get_analog(pad, analog:ANALOG) analog_value
+get_button_id_to_icon_id_string(button:BUTTON, size) icon_name
+
+# the following arguments have these names in the code of the PC game
+party_in(chara_id:CHARA)
+party_out(chara_id:CHARA)
+set_party_order(order, chara_id:CHARA)
+set_party_top(chara_id:CHARA)
+save_party_order(backup_no)
+load_party_order(backup_no)
+recovery_all(chara_id:CHARA)
+initialize_player_base_parameter(chara_id:CHARA)
+boot_menu_shop(shop_type:SHOP_TYPE)
+boot_menu_growth(chara_id:CHARA)
+boot_menu_world_map(map_name)
+is_defeat_history(unit_id:UNIT_ID) is_defeated
+set_message_window_flag(message_window_flag:MESSAGE_WINDOW_FLAG)
+set_message_window_open_frame(frames)
+set_message_window_speed(speed)
+set_message_window_render_priority(priority:MESSAGE_WINDOW_PRIORITY)
+close_message_window(frames)
+close_system_window(frames)
+set_system_window_select_item_value(select_index, value_index, value)
+set_system_window_select_item_render_num(select_item_count)
+request_get_item_event(item_id:ITEM, -, return_type)
+btl_set_at(unit:SELF, -, enable, -, -, -)
+btl_set_limited_target(unit:SELF, enable, target_unit:SELF)
+btl_set_knock_back_datum(unit:SELF, enable, target_unit:SELF)
+btl_set_overwrite_element(unit:SELF, enable, element:ELEMENT)
+btl_set_additional_element(unit:SELF, element:ELEMENT, rate)
+btl_get_element_damage_rate(unit:SELF, element:ELEMENT, -) damage_rate
+btl_get_element_endurance(unit:SELF, element:ELEMENT) endurance
+btl_get_magic_arts_element(arts:ARTS) element
+btl_get_magic_arts_count(unit:SELF, arts:ARTS) use_count
+btl_get_magic_arts_cost_tp(unit:SELF, arts:ARTS) cost_tp
+btl_set_magic_arts_enable(unit:SELF, arts:ARTS, enable)
+btl_interface_magicarts_name_disp_by_id(arts:ARTS, index)
+btl_interface_item_use_disp(item_id:ITEM)
+btl_interface_item_steal_disp(item_id:ITEM, -)
+btl_interface_information_disp_direct(text, kind:INFORMATION_KIND, icon:INFORMATION_ICON)
+btl_intrude_encounter_group(group:ENEMY_GROUP, capacity)
+btl_prefetch_encounter_group(group:ENEMY_GROUP)
+btl_is_encounter_group(group:ENEMY_GROUP)
+btl_prefetch_unit(unit_id:UNIT_ID)
+btl_entry_party(chara_id:CHARA)
+btl_exchange_party_unit(out_slot, in_slot)
+btl_replace_party_unit(slot_a, slot_b)
+btl_fchat_set_flag(flag:FCHAT_FLAG, enable)
+btl_fchat_get_flag(flag:FCHAT_FLAG) is_set
+btl_fchat_boot(boot_flag:FCHAT_FLAG)
+btl_fchat_set_skip_check_start_boot(skip)
+btl_is_bg(bg:BATTLE_BG)
+btl_bg_layout_change(layout_no)
+btl_bg_set_disable_fall(disable_fall)
+btl_ai_mystic_attack(unit:SELF, arts:ARTS)
+btl_ai_shortcut_attack(unit:SELF)
+btl_ai_select_link_partner(unit:SELF) link_partner
+btl_ai_release_link(unit:SELF)
+btl_ai_link_approach_master(unit:SELF)
+btl_ai_link_opposite_target(unit:SELF)
+btl_ai_select_magic_arts(unit:SELF, situation) arts
+btl_ai_select_heal_magic_arts(unit:SELF) arts
+btl_ai_approach_unit(unit:SELF, target_unit:SELF, -)
+btl_get_pos_distance(unit:SELF, pos) distance
+btl_get_pos_sq_distance(unit:SELF, pos) sq_distance
+btl_clear_at_history(unit:SELF)
+btl_reset_target(unit:SELF)
+btl_force_defeat(unit:SELF)
+btl_recovery_all(unit:SELF)
+btl_is_enable_conduct_magic(unit:SELF)
+btl_conduct_magic(unit:SELF)
+btl_set_brake_default(unit:SELF)
+btl_set_gravity_default(unit:SELF)
+btl_init_slave_combination_attack(unit:SELF)
+btl_term_slave_combination_attack(unit:SELF)
+btl_get_player_unit(index) unit
+btl_effect_manager_all_stop_use_se_pack(msec)
+btl_effect_manager_load_se_pack(file_name)
+btl_bg_mystic_begin(frames)
+btl_bg_mystic_end(frames)
+get_visibility(id:CHARA, transform:TRANSFORM, -) is_visible
+set_visibility(id:CHARA, transform:TRANSFORM, enable)
+get_gadget_parent(id:CHARA) parent_id
+is_original_gadget(id:CHARA)
+is_parent_gadget(id:CHARA)
+get_gadget_time(id:CHARA, -) gadget_time
+get_gadget_totaltime(id:CHARA, -) gadget_totaltime
+get_gadget_parts_time(id:CHARA, -) parts_time
+get_gadget_parts_totaltime(id:CHARA, -) parts_totaltime
+set_gadget_parts_time(id:CHARA, parts_time)
+get_velocity(id:CHARA, &velocity)
+get_user_matrix(id:CHARA, &user_matrix)
+get_chara_def(id:CHARA) chara_def
+set_attachment_animation_time(id:CHARA, attachment_name, animation_time)
+get_attachment_animation_time(id:CHARA, attachment_name) animation_time
+set_attachment_translate(id:CHARA, attachment_name, translate)
+get_attachment_translate(id:CHARA, attachment_name, &translate)
+set_attachment_rotate(id:CHARA, attachment_name, rotate)
+get_attachment_rotate(id:CHARA, attachment_name, &rotate)
+set_attachment_scale(id:CHARA, attachment_name, scale)
+get_attachment_scale(id:CHARA, attachment_name, &scale)
+set_attachment_color(id:CHARA, attachment_name, color)
+get_attachment_color(id:CHARA, attachment_name, &color)
+set_attachment_transform(id:CHARA, attachment_name, transform)
+get_attachment_transform(id:CHARA, attachment_name) transform
+set_attachment_user_matrix(id:CHARA, attachment_name, user_matrix)
+get_attachment_user_matrix(id:CHARA, attachment_name, &user_matrix)
+set_move_pos_hit_end(id:CHARA, enable)
+set_move_pos_pause_from_motion(id:CHARA, motion_name)
+set_traction_fixed(id:CHARA, enable)
+set_scope_flag(scope_name, flag:SCOPE_FLAG, enable)
+set_scope_origin(scope_name, id:CHARA)
+set_scope_direction(scope_name, dir, arc)
+set_scope_height(scope_name, height)
+delete_scope(scope_name)
+get_npc_from_id(npc_id) id
+get_npc_ai_string(id:CHARA) ai_string
+is_talked_npc_from_id(npc_id) is_talked
+get_conversation_look_type(id:CHARA) look_type
+set_conversation_look_type(id:CHARA, look_type:NPC_LOOK)
+set_event_cut_info(cut_no, start_frame, end_frame)
+set_event_cut_parameter(cut_no, start_frame, end_frame, cut_frame)
+set_camera_motion(motion_name, offset)
+set_game_speed(speed)
+is_map_visit(map_name) is_visited
+set_map_visit(map_name, visited)
+se_set_panpot(track_no, pan)
+se_set_position(track_no, x, y, z)
+se_play_3d_delay(track_no, se_name, volume, x, y, z, event_type:SE_EVENT, map_change_type:SE_MAP_CHANGE, delay)
+se_play_line(track_no, se_name, volume, -, -, -, -, -, -, event_type:SE_EVENT, map_change_type:SE_MAP_CHANGE)
+se_play_gadget_motion3d(track_no, se_name, volume, event_type:SE_EVENT, map_change_type:SE_MAP_CHANGE, gadget_id:CHARA, motion_ch:MOTION_CHANNEL, -, frame, play_count, transform:TRANSFORM)
+load_sound_stream_pack(pack_name)
+prefetch_event(event_name)
+is_event_start_condition(event_name)
+strncmp(text, text, length)
+stricmp(text, text)
+strnicmp(text, text, length)
+strncat(&text, text, length)
+atof(text) number
+minf(-, -) minimum
+maxf(-, -) maximum
+
+# enums whose numbers mean something else in Xillia 2, found by comparing functions both games have, and those no such function uses
+XILLIA_ONLY PARAM UNIT_FLAG CONDITION PARTY_PARAM GRADE_SHOP CHARA PLAYER_STATUS SCENARIO_FLAG
+XILLIA_ONLY ATTACK_STATUS AUTO_ITEM BATTLE_BG COL_LABEL COLOR_PATTERN STENCIL_ORDER STENCIL_REGISTER DELETE_TYPE GROUP_COMMAND GROUP_GET ENEMY_GROUP FCHAT_FLAG ARTS ARTS_KIND SUB_PARAM RANK BATTLE_STATE STATE OPERATION LIVE LINK AI_REQUEST AUTO_MOVE ENCOUNTER DISABLE_INPUT ACTION_BUTTON REASON STRATEGY STRATEGY_KIND BATTLE_BOOK FAME_REQUEST FAME SHOP_BUILD SLOT_ARTS SLOT_SHORTCUT WORLD_MAP_DATA EVENT_LIST_DATA EVENT_LIST SYSTEM_WINDOW_FLAG MESSAGE_WINDOW_PRIORITY
+
+# parameters that are vectors, colours and matrices
+PARAM_SHAPES btl_effect_set_param EFFECT_PARAM USER_MTX_MULT_MOVE=Vec3 USER_MTX_MULT_DIR_MOVE=Vec3 USER_MTX_MULT_DIR_MOVE_XZ=Vec3 USER_MTX_MULT_SCALE=Vec3 AT_COL=AtCol AT_COL_LIMITED_TARGET=LimitedTarget AT_COL_KNOCK_BACK_DATUM=KnockBack HIT_DELETE_EARTH=HitDeleteEarth STENCIL=Stencil USER_MTX_ATTACH_GADGET=AttachData
+PARAM_SHAPES btl_effect_group_set_param GROUP_SET ADD_COMMAND=GroupCommand
+PARAM_SHAPES btl_set_param_p PARAM POS=Vec3 ROT=Vec3 SCALE=Vec3 TARGET_POS=Vec3 FREE_CURSOR_POS=Vec3 COLOR=Color GLOW_COLOR=Color
+
+# constants in the members of known structures
+FIELD_VALUES ScopeEvent chara:CHARA msg:SCOPE_MSG
+FIELD_VALUES BattleEvent reason:REASON unitNo:SELF magicArtsID:ARTS attackElement:ELEMENT
+FIELD_VALUES AtCol atk_status:ATTACK_STATUS atk_id:ATTACK_STATUS col_label:COL_LABEL
+FIELD_VALUES GroupCommand effect_id:EFFECT_LABEL refer_effect_id:EFFECT_LABEL kind:GROUP_COMMAND
+FIELD_VALUES SEventData mType:EVENT_TYPE
+FIELD_VALUES SMenuBootData mBootType:BOOT_TYPE
+FIELD_VALUES SMenuExitData mExitType:EXIT_TYPE
+FIELD_VALUES SMenuWidgetCreateData mCreateFileType:WIDGET_FILE
+FIELD_VALUES SMenuControlCreateData mControlType:MENU_CONTROL
+FIELD_VALUES SMenuGrowthCommand mID:GROWTH_COMMAND
+FIELD_VALUES SMenuDefinitionMoveData mMoveType:MOVE_TYPE
+FIELD_VALUES SMenuDefinitionFadeData mFadeType:FADE_TYPE
+FIELD_VALUES SEventGrowthMenuCollision mPartyID:CHARA mNodeType:GROWTH_NODE
+FIELD_VALUES SEventGrowthMenuUpdateDisplay mTargetFlag:GROWTH_DISPLAY_FLAG
+FIELD_VALUES SEventGrowthMenuUpdateExplain mType:GROWTH_EXPLAIN
+FIELD_VALUES SEventGrowthMenuSystemWindow mType:GROWTH_WINDOW
+FIELD_VALUES SEventGrowthMenuUpdateProfile mPartyID:CHARA
+FIELD_VALUES SEventGrowthMenuSE mID:GROWTH_SE
+FIELD_VALUES SEventGrowthRelease mPartyID:CHARA
+FIELD_VALUES SMenuGrowthCommandChangeCharacter mPartyID:CHARA
+FIELD_VALUES SMenuGrowthCommandAbsorbCursor mNodeType:GROWTH_NODE
+FIELD_VALUES SMenuGrowthCommandWarpCursor mTargetType:GROWTH_WARP
+FIELD_VALUES SMenuGrowthCommandCameraZoom mType:GROWTH_ZOOM
+FIELD_VALUES Stencil kind:STENCIL_ORDER register_kind:STENCIL_REGISTER
+FIELD_VALUES AttachData transform_id:TRANSFORM
+FIELD_VALUES EffectUserBuffer color_pattern:COLOR_PATTERN
+FIELD_VALUES MG1EFF type:EFFECT_TYPE flag:EFFECT_FLAG alpha:EFFECT_ALPHA
+
+# values of battle parameters
+PARAM_VALUES STATE:STATE STATE_PREV:STATE STATE_NEXT:STATE KIND:KIND OPERATION:OPERATION TARGET:SELF LINK:LINK LINK_PARTNER:SELF LIVE:LIVE ELEMENT:ELEMENT MAGIC_ARTS:ARTS REQUEST_MAGIC_ARTS:ARTS MAGIC_SHIFT_ARTS:ARTS MYSTIC_MAGIC_ARTS:ARTS MOTION:MOTION MOTION_IMM:MOTION AI_REQUEST:AI_REQUEST AUTO_MOVE_TYPE:AUTO_MOVE LAND_FRAME:- ID:UNIT_ID EVENT_CHANGE_STATE:STATE AT_COL_ATK_STATUS:ATTACK_STATUS COLOR_PATTERN:COLOR_PATTERN

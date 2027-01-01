@@ -1,0 +1,97 @@
+# Tales of Rebirth: number, name, result type if it is not int. The names are the game's, see tools/rebirth_names.py
+0 printf void
+1 wait
+2 exec_local
+3 exec_global
+4 destroy_id
+5 rand
+6 get_bit_shift
+7 get_bit_count
+8 memcpy void
+9 create_texture
+10 create_effect
+11 create_hit
+12 destroy_id_2
+13 get_palette
+14 set_palette
+15 set_chara_palette
+16 get_chara_param
+17 set_chara_param
+18 get_hit_param
+19 set_hit_param
+20 get_field_param
+21 set_field_param
+22 is_id
+23 create_item
+24 get_macro_result
+25 set_field_color
+26 get_position_id
+27 get_position_2d
+28 get_effect_param
+29 get_chara_param_f
+30 set_chara_param_f
+31 rot_vector void
+32 check_boot_item
+33 set_field_observe
+34 set_pause
+35 enable_pause void
+36 open_menu void
+37 sprintf
+38 get_distance
+39 addmove_id
+40 get_effect_id
+41 set_effect_param
+42 blow_object
+43 fade void
+44 vibration void
+45 make_vector void
+46 blare void
+47 sinf
+48 cosf
+49 get_direction
+50 sound
+51 music
+52 message
+53 set_person
+54 move_position
+55 set_direction
+56 set_camera void
+57 get_field_param_i
+58 check
+59 exec_remote
+60 set_game
+61 set_scenario
+62 check_wait
+63 enable_skip void
+64 strcpy
+65 font2sjis
+66 set_flag
+67 get_flag
+68 set_discovery
+69 get_discovery_texinfo
+70 register_callback
+71 set_forcecube void
+72 set_itemset void
+73 reset_field
+74 get_free_pos
+75 get_item_count
+76 start_gumipuyo
+77 finish_gumipuyo
+78 get_mission_title
+79 add_score
+80 add_count_gumipuyo
+81 get_count_gumipuyo
+82 set_highscore
+83 get_highscore
+84 get_star
+85 get_add_title_all_str
+86 add_title
+87 check_title
+88 vibrate_pad
+89 voice
+90 get_distance_2d
+91 set_move_infield
+92 print_debug
+93 tomoicheck
+# not in the game's table; the PSP version calls what it returns hostvar_env
+1024 env void *
